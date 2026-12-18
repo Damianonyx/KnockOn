@@ -5,6 +5,7 @@
 import Link from 'next/link';
 import { EnergyLab } from './EnergyLab';
 import styles from './LandingSections.module.css';
+import { DOCS_URL } from '@/lib/docs';
 
 const CHAIN = [
   { k: '01 · Shock', v: '+£200', d: 'Energy rises from £400 to £600 a month.', tile: styles.tileCoral },
@@ -145,9 +146,9 @@ export function LandingSections() {
             </article>
           ))}
         </div>
-        <Link href="/docs" className={styles.docsLink}>
+        <a href={DOCS_URL} className={styles.docsLink}>
           Read the full documentation ↗
-        </Link>
+        </a>
       </section>
 
       <section className={styles.final} aria-label="Open the lab">
@@ -166,9 +167,9 @@ export function LandingSections() {
           <Link href="/projects" className={styles.btnGold}>
             Open the lab →
           </Link>
-          <Link href="/docs" className={styles.btnLine}>
+          <a href={DOCS_URL} className={styles.btnLine}>
             Read the docs
-          </Link>
+          </a>
         </div>
         <div className={styles.finalKnocky}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -182,7 +183,7 @@ export function LandingSections() {
         <span>Univer · Ling 3.2 Flash · Next.js · Neon</span>
         <span className={styles.footerLinks}>
           <Link href="/projects">Open app</Link>
-          <Link href="/docs">Docs</Link>
+          <a href={DOCS_URL}>Docs</a>
           <a href="https://github.com/Damianonyx/KnockOn" rel="noopener">GitHub</a>
         </span>
       </footer>

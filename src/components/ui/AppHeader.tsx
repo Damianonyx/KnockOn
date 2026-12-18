@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { DOCS_URL } from '@/lib/docs';
 
 /** The app's top bar. Pages without their own header content get a link to the documentation. */
 export function AppHeader({ children }: { children?: ReactNode }) {
@@ -11,9 +12,9 @@ export function AppHeader({ children }: { children?: ReactNode }) {
         <span>KnockOn</span>
       </Link>
       {children ?? (
-        <Link href="/docs" className="header-link">
+        <a href={DOCS_URL} className="header-link">
           Docs
-        </Link>
+        </a>
       )}
     </header>
   );

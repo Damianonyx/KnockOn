@@ -32,6 +32,7 @@ import type { BrowserWorkbookAdapter } from '@/lib/univer/browser/adapter';
 import { inspectResult, resultKeyForCell } from '@/lib/univer/inspect';
 import { validateBakerySnapshot } from '@/lib/univer/snapshot';
 import { AppHeader } from '@/components/ui/AppHeader';
+import { DOCS_URL } from '@/lib/docs';
 import { Dialog } from '@/components/ui/Dialog';
 import { KnockyPose } from '@/components/ui/KnockyPose';
 import { ComparisonView } from './ComparisonView';
@@ -662,7 +663,7 @@ export function Workspace({ projectId, univerLicense, excelExportAvailable }: { 
           <div className="row small" style={{ marginTop: 'auto', justifyContent: 'space-between' }}>
             <Link href="/projects">← All projects</Link>
             {/* A new tab, so reading the docs never interrupts unsaved work. */}
-            <a href="/docs" target="_blank" rel="noopener">
+            <a href={DOCS_URL} target="_blank" rel="noopener">
               Docs
             </a>
           </div>

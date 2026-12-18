@@ -1,4 +1,5 @@
 import type { NextConfig } from 'next';
+import { DOCS_URL } from './src/lib/docs';
 
 const nextConfig: NextConfig = {
   // The browser editor loads Univer through next/dynamic with ssr: false, so
@@ -14,6 +15,10 @@ const nextConfig: NextConfig = {
   typescript: { ignoreBuildErrors: false },
   // Do not write an AGENTS.md into the repository when the dev server starts.
   agentRules: false,
+  // The documentation moved to GitBook; keep old /docs links working.
+  async redirects() {
+    return [{ source: '/docs', destination: DOCS_URL, permanent: true }];
+  },
 };
 
 export default nextConfig;

@@ -20,7 +20,7 @@ KnockOn is an interactive economics lab for small business owners and economics 
 
 The name comes from a knock-on effect: one change causes consequences elsewhere.
 
-**Live:** https://www.knockon.tech (the app is at `/projects`, the documentation at `/docs`). No account is needed: your projects are private to your browser. Demo figures are fictional and for learning.
+**Live:** https://www.knockon.tech (the app is at `/projects`). **Docs:** https://knockon.gitbook.io/knockondocs. No account is needed: your projects are private to your browser. Demo figures are fictional and for learning.
 
 ## See it
 
@@ -69,7 +69,7 @@ The name comes from a knock-on effect: one change causes consequences elsewhere.
 7. Tap any result to inspect its formula, or **✦ Explain** to ask Ling why the numbers look the way they do.
 8. Above the worksheet, **Add overhead chart** to plot monthly energy, rent, wages, other expenses and delivery. Save it with the scenario. **Print / PDF** opens worksheet print preview; **Export Excel** downloads the saved scenario with its formulas and charts.
 
-The same guide, with the model's inputs and formulas, is built into the app at [knockon.tech/docs](https://www.knockon.tech/docs).
+The full guide, with the model's inputs and formulas, is on [GitBook](https://knockon.gitbook.io/knockondocs).
 
 ## Break-even and sales sensitivity
 
@@ -217,14 +217,14 @@ These are the honest gaps today:
 
 ## Repository guide
 
-- `src/app/`: pages (`/` landing, `/projects`, `/projects/[projectId]`, `/docs`) and API routes.
+- `src/app/`: pages (`/` landing, `/projects`, `/projects/[projectId]`) and API routes. `/docs` redirects to GitBook.
 - `src/components/landing/`: the landing page and Knocky.
 - `src/components/workspace/`: the workspace: spreadsheet, scenarios, comparison, inspect and Explain panels.
 - `src/lib/univer/`: the browser editor adapter and the server recalculation.
 - `src/lib/templates/bakery.ts`: the bakery model's cells, formulas and inputs.
 - `src/server/`: storage, scenarios, explanations, privacy and rate limits.
 - `tests/`: tests, run with Node's test runner. `scripts/`: the API smoke test and the browser test.
-- `gitbook/`: the [GitBook documentation](gitbook/README.md), synced to GitBook through `gitbook-docs.yaml`.
+- `gitbook/`: the [GitBook documentation](gitbook/README.md), synced to GitBook through `gitbook-docs.yaml` and published at https://knockon.gitbook.io/knockondocs.
 - `docs/`: the [build brief](docs/BUILD_BRIEF.md), the [model and API contract](docs/API_CONTRACT.md), the [build prompts](docs/BUILD_PROMPTS.md) and the README images.
 
 ## References
