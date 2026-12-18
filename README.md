@@ -24,7 +24,7 @@ The name comes from a knock-on effect: one change causes consequences elsewhere.
 
 ## See it
 
-<p align="center"><a href="https://www.knockon.tech"><img src="docs/images/landing.jpg" alt="The KnockOn landing page: Meet KnockOn, with Knocky, a halftone domino mascot" width="100%"></a></p>
+<p align="center"><a href="https://www.knockon.tech"><img src="docs/images/landing.jpg" alt="The KnockOn landing page: KnockOn. See what one change sets in motion, with Knocky, the halftone domino mascot, being knocked" width="100%"></a></p>
 <p align="center"><sub>The landing page, with Knocky, the halftone domino mascot.</sub></p>
 
 <p align="center"><img src="docs/images/inspect.jpg" alt="The workspace: scenarios on the left, the Univer spreadsheet in the middle, and the inspect panel showing Profit B15 = B11 - B14 with every input behind it" width="100%"></p>
@@ -224,6 +224,7 @@ These are the honest gaps today:
 - `src/lib/templates/bakery.ts`: the bakery model's cells, formulas and inputs.
 - `src/server/`: storage, scenarios, explanations, privacy and rate limits.
 - `tests/`: tests, run with Node's test runner. `scripts/`: the API smoke test and the browser test.
+- `gitbook/`: the [GitBook documentation](gitbook/README.md), synced to GitBook through `.gitbook.yaml`.
 - `docs/`: the [build brief](docs/BUILD_BRIEF.md), the [model and API contract](docs/API_CONTRACT.md), the [build prompts](docs/BUILD_PROMPTS.md) and the README images.
 
 ## References
