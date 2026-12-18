@@ -8,5 +8,6 @@ site:
       key: knockon-docs
       title: KnockOn Docs
       path: docs
+      default: true
       content:
         directory: ./gitbook
