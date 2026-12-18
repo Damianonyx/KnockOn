@@ -1,14 +1,10 @@
 /**
  * Everything below the landing hero: a "lab bench" of taped notes, thin rules and
- * small uppercase labels. The hero itself (KnockyHero) is untouched.
+ * small uppercase labels. The handwriting font (--font-hand) comes from the page.
  */
-import { Caveat } from 'next/font/google';
 import Link from 'next/link';
 import { EnergyLab } from './EnergyLab';
-import { KnockySolid } from './KnockySolid';
 import styles from './LandingSections.module.css';
-
-const hand = Caveat({ weight: ['500', '700'], subsets: ['latin'], display: 'swap', variable: '--font-hand' });
 
 const CHAIN = [
   { k: '01 · Shock', v: '+£200', d: 'Energy rises from £400 to £600 a month.', tile: styles.tileCoral },
@@ -59,17 +55,17 @@ function Head({ n, title, children }: { n: string; title: [string, string]; chil
 
 export function LandingSections() {
   return (
-    <div className={`${styles.bench} ${hand.variable}`}>
+    <div className={styles.bench}>
       <section id="how" className={styles.section} aria-label="One change">
-        <Head n="01 — One change" title={['Raise one bill.', 'Watch it travel.']}>
+        <Head n="02 — One change" title={['Raise one bill.', 'Watch it travel.']}>
           Drag the energy bill on the note. The receipt beside it shows what the app&apos;s spreadsheet calculates, with
           the formula one tap away in the real thing.
         </Head>
         <EnergyLab />
       </section>
 
-      <section className={styles.section} aria-label="The knock-on">
-        <Head n="02 — The knock-on" title={['One change.', 'Four dominoes.']}>
+      <section id="knock-on" className={styles.section} aria-label="The knock-on">
+        <Head n="03 — The knock-on" title={['One change.', 'Four dominoes.']}>
           KnockOn follows a change all the way through. No black box: each step is a cell you can inspect.
         </Head>
         <ol className={styles.chain}>
@@ -85,7 +81,7 @@ export function LandingSections() {
       </section>
 
       <section className={styles.section} aria-label="Respond">
-        <Head n="03 — Respond" title={['Try a response.', 'Keep them all.']}>
+        <Head n="04 — Respond" title={['Try a response.', 'Keep them all.']}>
           Every response is its own scenario, pinned next to the others. Change the price with your own sales estimate,
           or switch supplier, then compare.
         </Head>
@@ -125,7 +121,7 @@ export function LandingSections() {
       </section>
 
       <section className={styles.section} aria-label="House rules">
-        <Head n="04 — House rules" title={['Three rules.', 'No exceptions.']} />
+        <Head n="05 — House rules" title={['Three rules.', 'No exceptions.']} />
         <ol className={styles.rules}>
           {RULES.map((r, i) => (
             <li key={r.t}>
@@ -137,8 +133,8 @@ export function LandingSections() {
         </ol>
       </section>
 
-      <section className={styles.section} aria-label="Questions">
-        <Head n="05 — Questions" title={['Pinned', 'questions.']} />
+      <section id="faq" className={styles.section} aria-label="Questions">
+        <Head n="06 — Questions" title={['Pinned', 'questions.']} />
         <div className={styles.faq}>
           {FAQ.map((f, i) => (
             <article key={f.q} className={`${styles.paper} ${i % 2 ? styles.tiltR : styles.tiltL}`}>
@@ -175,7 +171,8 @@ export function LandingSections() {
           </Link>
         </div>
         <div className={styles.finalKnocky}>
-          <KnockySolid size={150} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/knocky/knock.svg" alt="" width={420} height={412} />
         </div>
         </div>
       </section>

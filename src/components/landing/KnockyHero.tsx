@@ -1,20 +1,19 @@
 'use client';
 /**
- * Landing hero: "Meet KnockOn," with Knocky, the halftone domino mascot.
+ * The hero animation: Knocky, the halftone domino mascot, gets knocked.
  *
  * Intro (about 4 seconds, once per page load):
  * 1. Knocky prints in dot by dot.
  * 2. A little coral domino from the app icon hops in and knocks it; Knocky goes wide-eyed.
  * 3. The effects of the change burst out of Knocky's open top as tiles.
- * 4. The headline rises in, then the tagline and the Open app button; Knocky blinks and smiles.
+ * 4. Knocky blinks and smiles.
  * Afterwards Knocky blinks every few seconds and the tiles float gently.
  *
  * With reduced motion (or before JavaScript runs) the finished hero is shown.
  */
-import Link from 'next/link';
 import { useEffect, useRef } from 'react';
 import { knockyDots, VIEWBOX } from './halftone';
-import styles from './Landing.module.css';
+import styles from './KnockyHero.module.css';
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const seg = (t: number, a: number, b: number) => clamp((t - a) / (b - a));
@@ -26,7 +25,7 @@ const backOut = (p: number) => {
 };
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 
-const T = { print: [0.1, 1.3] as const, hop: [1.15, 1.6] as const, tip: [1.6, 1.95] as const, hit: 1.95, burst: 2.05, title: 2.55, done: 5.8 };
+const T = { print: [0.1, 1.3] as const, hop: [1.15, 1.6] as const, tip: [1.6, 1.95] as const, hit: 1.95, burst: 2.05, done: 5.8 };
 /** Open top of the domino, in stage pixels: where the tiles burst from. */
 const ORIGIN = { x: 160, y: 60 };
 
@@ -87,9 +86,6 @@ export function KnockyHero() {
     const smile = q<SVGPathElement>('[data-smile]');
     const oh = q<SVGEllipseElement>('[data-oh]');
     const tiles = qa<HTMLDivElement>('[data-tile]');
-    const words = qa<HTMLSpanElement>('[data-word]');
-    const sub = q<HTMLElement>('[data-sub]');
-    const cta = q<HTMLElement>('[data-cta]');
     const dots = knockyDots();
 
     // ---- halftone on a canvas (thousands of dots stay smooth on phones) ----
@@ -167,17 +163,6 @@ export function KnockyHero() {
         el.style.transform = `translate(${(x - fx).toFixed(1)}px, ${(y - fy + bob).toFixed(1)}px) rotate(${(tl.r * e + (1 - p) * 40).toFixed(1)}deg) scale(${lerp(0.2, 1, easeOut(p)).toFixed(3)})`;
         el.style.opacity = clamp(p * 4).toFixed(2);
       });
-      // headline, tagline, button
-      words.forEach((w, i) => {
-        const p = easeOut(seg(t, T.title + i * 0.12, T.title + i * 0.12 + 0.6));
-        w.style.transform = `translateY(${(110 * (1 - p)).toFixed(1)}%)`;
-      });
-      const sp = easeOut(seg(t, T.title + 0.45, T.title + 1.0));
-      sub.style.opacity = String(sp);
-      sub.style.transform = `translateY(${(8 * (1 - sp)).toFixed(1)}px)`;
-      const cp = backOut(seg(t, T.title + 0.7, T.title + 1.2));
-      cta.style.opacity = String(clamp(cp));
-      cta.style.transform = `scale(${lerp(0.85, 1, cp).toFixed(3)})`;
     };
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -205,24 +190,6 @@ export function KnockyHero() {
 
   return (
     <div ref={rootRef} className={styles.hero} data-state="idle">
-      <header className={styles.header}>
-        <h1 className={styles.title}>
-          <span className={styles.word}>
-            <span data-word>Meet</span>
-          </span>{' '}
-          <span className={styles.word}>
-            <span data-word>KnockOn,</span>
-          </span>
-        </h1>
-        <p className={styles.sub} data-sub>
-          and see what one change sets in motion.
-        </p>
-        <Link href="/projects" className={styles.cta} data-cta>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/knockon-mark.svg" alt="" width={18} height={13} />
-          Open app
-        </Link>
-      </header>
 
       <div className={styles.stage} aria-hidden="true">
         <div className={styles.domino} data-domino>
