@@ -56,7 +56,7 @@ Each browser gets a random private ID in an HttpOnly cookie (`ko_owner`), and pr
 
 | Path | What's there |
 | --- | --- |
-| `src/app/` | Pages (`/` landing, `/projects`, `/projects/[projectId]`, `/docs`) and API routes |
+| `src/app/` | Pages (`/` landing, `/projects`, `/projects/[projectId]`) and API routes; `/docs` redirects here |
 | `src/components/landing/` | The landing page and Knocky |
 | `src/components/workspace/` | The workspace: spreadsheet, scenarios, comparison, inspect and Explain panels |
 | `src/lib/univer/` | The browser editor adapter and the server recalculation |

@@ -4,6 +4,7 @@ import { KnockNote } from '@/components/landing/KnockNote';
 import { KnockyHero } from '@/components/landing/KnockyHero';
 import { LandingSections } from '@/components/landing/LandingSections';
 import styles from '@/components/landing/Landing.module.css';
+import { DOCS_URL } from '@/lib/docs';
 
 const sans = Inter({ subsets: ['latin'], display: 'swap', variable: '--font-sans' });
 const hand = Caveat({ weight: ['500', '700'], subsets: ['latin'], display: 'swap', variable: '--font-hand' });
@@ -27,7 +28,7 @@ export default function Landing() {
         <div className={styles.navLinks}>
           <a href="#knock-on">How it works</a>
           <a href="#how">The lab</a>
-          <Link href="/docs">Docs</Link>
+          <a href={DOCS_URL}>Docs</a>
           <a href="#faq">FAQ</a>
         </div>
         <Link href="/projects" className={styles.navApp}>
@@ -80,7 +81,7 @@ export default function Landing() {
 
         <KnockNote />
 
-        <Link href="/docs#analysis" className={styles.nowCard}>
+        <a href={`${DOCS_URL}/using-knockon/break-even-and-sensitivity`} className={styles.nowCard}>
           <span className={styles.nowIcon} aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/knocky/knock.svg" alt="" width={48} height={47} />
@@ -89,7 +90,7 @@ export default function Landing() {
             <span className={`${styles.micro} ${styles.grey}`}>Now in the lab</span>
             <b>Break-even &amp; sales sensitivity</b>
           </span>
-        </Link>
+        </a>
       </header>
 
       <LandingSections />
