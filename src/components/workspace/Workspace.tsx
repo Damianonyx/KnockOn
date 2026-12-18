@@ -41,6 +41,7 @@ import { ForkDialog, type ForkSpec } from './ForkDialog';
 import { InputsPanel } from './InputsPanel';
 import { ExplainPanel, type ExplainState } from './ExplainPanel';
 import { InspectPanel } from './InspectPanel';
+import { KnockyBuddy, type KnockEvent } from './KnockyBuddy';
 import { MetricCards } from './MetricCards';
 import { ScenarioList } from './ScenarioList';
 import { ScenarioTools } from './ScenarioTools';
@@ -126,6 +127,9 @@ export function Workspace({ projectId, univerLicense, excelExportAvailable }: { 
   const [forking, setForking] = useState<{ kind: 'shock' | 'response'; sourceId: string } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [busyMessage, setBusyMessage] = useState<string | null>(null);
+  /** Knocky reacts to the last knock-on and to each save that lands. */
+  const [knock, setKnock] = useState<KnockEvent | null>(null);
+  const [savedTick, setSavedTick] = useState(0);
 
   const editVersion = useRef(0);
   const loadedKey = useRef<string | null>(null);
@@ -152,6 +156,13 @@ export function Workspace({ projectId, univerLicense, excelExportAvailable }: { 
           : dirty
             ? 'unsaved'
             : 'saved';
+
+  // Knocky nods when a save lands.
+  const lastSaveState = useRef<SaveState>(saveState);
+  useEffect(() => {
+    if (lastSaveState.current === 'saving' && saveState === 'saved') setSavedTick((n) => n + 1);
+    lastSaveState.current = saveState;
+  }, [saveState]);
 
   // ---------- Toast ----------
   useEffect(() => {
@@ -618,6 +629,10 @@ export function Workspace({ projectId, univerLicense, excelExportAvailable }: { 
     ? { kind: 'response', sourceId: responseSource.id, label: `+ Response to ${responseSource.name}` }
     : { kind: 'shock', sourceId: project.baselineScenarioId, label: shocks.length ? '+ Another shock' : '+ Add a shock' };
   const priceState = live ? priceConfirmation(live.inputs, parent?.calculation.inputs, draft?.assumptions ?? []) : ({ required: false } as const);
+  const waitingForSales = priceState.required && priceState.status !== 'confirmed';
+  const liveProfit = live?.metrics.profit ?? null;
+  const baseProfit = baseline?.calculation.metrics.profit ?? null;
+  const worried = active.kind !== 'baseline' && !waitingForSales && typeof liveProfit === 'number' && typeof baseProfit === 'number' && liveProfit < baseProfit;
   const allZero = live ? BAKERY_INPUTS.every((m) => live.inputs[m.key as BakeryInputKey] === 0) : false;
   const fieldProblems = problem?.fields ?? {};
   const pendingTarget = pending?.type === 'switch' ? findScenario(project, pending.scenarioId) : undefined;
@@ -695,30 +710,17 @@ export function Workspace({ projectId, univerLicense, excelExportAvailable }: { 
 
           <div className="ws-head">
             <div className="ws-title">
+              <span className="ws-kicker">
+                {active.kind === 'baseline' ? 'Baseline · your starting figures' : active.kind === 'shock' ? 'Shock · knock-on vs baseline' : 'Response · knock-on vs baseline'}
+              </span>
               <h1>{active.name}</h1>
               {subtitle && <span className="small muted">{subtitle}</span>}
             </div>
-            <div className="row">
-              {dirty && (
-                <button type="button" className="btn btn-sm btn-ghost" onClick={() => void discard()} disabled={saving}>
-                  Discard changes
-                </button>
-              )}
-              <button
-                type="button"
-                className="btn btn-sm explain-btn"
-                onClick={() => void runExplain()}
-                disabled={dirty || explain?.state.status === 'loading'}
-                aria-describedby={dirty ? 'explain-hint' : undefined}
-              >
-                ✦ Explain
+            {dirty && (
+              <button type="button" className="btn btn-sm btn-ghost" onClick={() => void discard()} disabled={saving}>
+                Discard changes
               </button>
-              {dirty && (
-                <span id="explain-hint" className="tiny muted">
-                  Save to explain
-                </span>
-              )}
-            </div>
+            )}
           </div>
 
           {problem && (
@@ -754,10 +756,27 @@ export function Workspace({ projectId, univerLicense, excelExportAvailable }: { 
             metrics={live?.metrics ?? null}
             errors={live?.errors ?? []}
             currency={project.currency}
-            baselineProfit={baseline?.calculation.metrics.profit ?? null}
-            isBaseline={active.kind === 'baseline'}
+            baselineMetrics={baseline?.calculation.metrics ?? null}
+            inputs={live?.inputs ?? null}
+            parentInputs={parent?.calculation.inputs}
+            kind={active.kind}
+            demo={project.demo}
+            waitingForSales={waitingForSales}
+            scenarioId={active.id}
+            dirty={dirty}
             activeKey={inspect?.source === 'draft' ? inspect.key : null}
             onInspect={(key: BakeryResultKey) => setInspect({ key, source: 'draft' })}
+            onKnock={(delta) => setKnock((k) => ({ id: (k?.id ?? 0) + 1, delta }))}
+            companion={
+              <KnockyBuddy
+                knock={knock}
+                savedTick={savedTick}
+                worried={worried}
+                blockedReason={dirty ? 'Save to explain' : null}
+                thinking={explain?.state.status === 'loading'}
+                onExplain={() => void runExplain()}
+              />
+            }
           />
 
           <div className="model-grid">

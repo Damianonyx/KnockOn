@@ -8,7 +8,7 @@ export function AppHeader({ children }: { children?: ReactNode }) {
     <header className="app-header">
       <Link href="/projects" className="brand" aria-label="KnockOn, all projects">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/knockon-icon.svg" alt="" width={30} height={30} />
+        <img src="/knockon-mark.svg" alt="" width={30} height={22} />
         <span>KnockOn</span>
       </Link>
       {children ?? (
