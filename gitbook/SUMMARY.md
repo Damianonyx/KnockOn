@@ -19,6 +19,7 @@
 * [Privacy](your-data/privacy.md)
 * [What KnockOn doesn't do](your-data/limits.md)
 * [Common questions](your-data/faq.md)
+* [Troubleshooting](your-data/troubleshooting.md)
 
 ## Developers
 

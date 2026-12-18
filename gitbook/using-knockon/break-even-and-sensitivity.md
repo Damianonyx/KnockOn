@@ -6,6 +6,8 @@ description: How many units you need to sell, and what profit looks like across 
 
 Below **Compare**, enter **Minimum monthly sales (units)** and **Maximum monthly sales (units)**, then select **Run analysis**. Use whole units from 0 to 1,000,000,000, with the maximum greater than the minimum.
 
+![Break-even for all four demo scenarios, and profit for "Energy £600/month" from 500 to 1,500 units, crossing zero at 834](../images/break-even.jpg)
+
 ## Break-even
 
 Each saved scenario shows the minimum whole units needed to cover its costs. Univer calculates it in a separate analysis sheet:
@@ -33,6 +35,8 @@ Select a scenario to see its profit across up to eleven sales volumes, with the 
 * Profit: `revenue − total costs`
 
 Select a chart point or profit value, or **Inspect break-even**, to see the formulas and saved inputs.
+
+![Inspect formulas and inputs: overheads £2,500, contribution £3 a unit, break-even 834 units, with every input behind them](../images/inspect-break-even.jpg)
 
 ## What this analysis is, and isn't
 
