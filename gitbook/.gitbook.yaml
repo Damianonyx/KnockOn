@@ -1,0 +1,6 @@
+# GitBook space settings. gitbook-docs.yaml at the repo root maps the space to this folder.
+root: ./
+
+structure:
+  readme: README.md
+  summary: SUMMARY.md

@@ -224,7 +224,7 @@ These are the honest gaps today:
 - `src/lib/templates/bakery.ts`: the bakery model's cells, formulas and inputs.
 - `src/server/`: storage, scenarios, explanations, privacy and rate limits.
 - `tests/`: tests, run with Node's test runner. `scripts/`: the API smoke test and the browser test.
-- `gitbook/`: the [GitBook documentation](gitbook/README.md), synced to GitBook through `.gitbook.yaml`.
+- `gitbook/`: the [GitBook documentation](gitbook/README.md), synced to GitBook through `gitbook-docs.yaml`.
 - `docs/`: the [build brief](docs/BUILD_BRIEF.md), the [model and API contract](docs/API_CONTRACT.md), the [build prompts](docs/BUILD_PROMPTS.md) and the README images.
 
 ## References

@@ -1,0 +1,12 @@
+# GitBook site Git Sync: one space, read from gitbook/.
+# Keep the key unchanged once synced; changing it replaces the space.
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: KnockOn Docs
+  structure:
+    - type: space
+      key: knockon-docs
+      title: KnockOn Docs
+      path: docs
+      content:
+        directory: ./gitbook
