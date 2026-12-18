@@ -25,7 +25,8 @@ export function ScenarioList({
           const change = s.kind === 'baseline' ? null : changeAgainst(profit, baseProfit);
           return (
             <li key={s.id}>
-              <button type="button" className={`scenario-item ${indent}`} aria-current={s.id === activeId} onClick={() => onSelect(s)}>
+              <button type="button" className={`scenario-item ${indent} kind-${s.kind}`} aria-current={s.id === activeId} onClick={() => onSelect(s)}>
+                <span className="s-glyph" aria-hidden />
                 <span className="s-name">
                   {s.name}
                   {s.id === dirtyId && (

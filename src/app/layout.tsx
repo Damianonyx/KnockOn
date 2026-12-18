@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Caveat, Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
 
@@ -21,11 +22,14 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const caveat = Caveat({ subsets: ['latin'], weight: ['500', '700'], variable: '--font-hand', display: 'swap' });
+
 export const viewport = { width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${caveat.variable}`}>
       <body>{children}</body>
     </html>
   );

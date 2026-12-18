@@ -18,7 +18,7 @@ export function KnockyPose({ pose, width, className }: { pose: KnockyPoseName; w
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src={`/knocky/${pose}.svg`}
+      src={`/knocky/ink/${pose}.svg`}
       width={width}
       height={Math.round((width * h) / w)}
       alt=""
