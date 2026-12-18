@@ -73,9 +73,15 @@ async function waitSaved(page) {
   }
   // 0. Landing page: hero, intro animation, and Open app link
   await page.goto(`${BASE}/`);
-  check('landing headline', await page.getByRole('heading', { name: 'Meet KnockOn,' }).isVisible());
+  check('landing headline', await page.getByRole('heading', { level: 1, name: 'KnockOn. See what one change sets in motion.' }).isVisible());
   await page.waitForFunction(() => document.querySelector('[data-state]')?.getAttribute('data-state') === 'done', null, { timeout: 15000 });
   check('landing intro finishes', true);
+  await page.getByRole('button', { name: 'Knock the first domino' }).click();
+  check('knock note knocks the dominoes', (await page.getByRole('button', { name: 'Stand the dominoes back up' }).getAttribute('aria-pressed')) === 'true');
+  // The lab bench below the hero: the energy note updates the receipt and break-even.
+  check('landing sections', (await page.getByRole('heading', { level: 2 }).allTextContents()).some((t) => /Raise one bill/.test(t)));
+  await page.getByLabel('Monthly energy bill').fill('2');
+  check('energy lab updates', (await page.locator('[aria-live="polite"]').first().innerText()).includes('£300') && await page.getByText('900', { exact: true }).isVisible());
   await shot(page, 'landing', { fullPage: true });
   await page.getByRole('main').getByRole('link', { name: 'Open app' }).first().click();
   await page.waitForURL(/\/projects$/);
