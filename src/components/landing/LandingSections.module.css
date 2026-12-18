@@ -1,0 +1,133 @@
+/* The "lab bench" below the hero: taped paper notes, thin rules, small uppercase labels. */
+.bench {
+  --ink: #0b1316;
+  --teal: #072d36;
+  --grey: #5f6b6e;
+  --line: #ddd5c8;
+  --paper: #fffdf9;
+  --tape: #f8c551;
+  --coral: #fd6a42;
+  --orange: #ec9241;
+  color: var(--ink);
+  margin-top: 120px;
+  border-top: 1px solid var(--line);
+}
+.bench a:focus-visible, .bench input:focus-visible { outline: 2px solid #2a78d6; outline-offset: 3px; }
+
+.section { max-width: 1180px; margin: 0 auto; padding: 96px 20px 24px; }
+.secHead { display: grid; gap: 14px; margin-bottom: 44px; }
+.num, .micro, .microLight { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; margin: 0; line-height: 1.5; }
+.num { color: var(--ink); }
+.micro { color: var(--grey); }
+.microLight { color: rgba(255, 248, 238, 0.65); }
+.h2 { font-size: clamp(2.6rem, 8vw, 5.6rem); font-weight: 900; letter-spacing: -0.055em; line-height: 0.92; margin: 0; }
+.lede { max-width: 560px; margin: 22px 0 0; font-size: 1.08rem; line-height: 1.6; color: #2f3a3d; }
+.hand, .handLarge { font-family: var(--font-hand), cursive; line-height: 1.15; margin: 10px 0 0; }
+.hand { font-size: 1.35rem; }
+.handLarge { font-size: 1.6rem; }
+.neg { color: #b42323; font-style: normal; }
+.pos { color: #1d7a43; }
+.up { color: var(--coral); }
+
+/* ---------- paper notes ---------- */
+.paper { position: relative; background: var(--paper); padding: 24px 22px 20px; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 18px 40px rgba(7, 45, 54, 0.1); display: flex; flex-direction: column; gap: 8px; }
+.paperDark { background: var(--teal); color: #fff8ee; }
+.paperGoldTop { border-top: 6px solid var(--tape); }
+.tape { position: absolute; top: -11px; left: 50%; width: 62px; height: 22px; background: var(--tape); opacity: 0.92; transform: translateX(-50%) rotate(-3deg); }
+.tapeGrey { background: #d9d4cb; }
+.tiltL { transform: rotate(-1.6deg); }
+.tiltR { transform: rotate(1.4deg); }
+.noteTitle { font-weight: 800; font-size: 1.35rem; letter-spacing: -0.02em; margin-top: 4px; }
+
+/* ---------- energy lab ---------- */
+.labBoard { display: grid; gap: 34px; align-items: start; }
+.sliderVals { display: flex; justify-content: space-between; font-size: 0.95rem; color: var(--grey); margin-top: 4px; }
+.sliderOn { color: var(--ink); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; line-height: 1; }
+.slider { width: 100%; margin: 10px 0 4px; accent-color: var(--coral); height: 28px; cursor: pointer; }
+.handNote { font-family: var(--font-hand), cursive; font-size: 1.45rem; margin: 0; text-align: center; transform: rotate(-4deg); }
+.receipt { font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+.row small { color: var(--grey); font-size: 0.78em; margin-left: 4px; }
+.total { border-bottom: 0; font-weight: 800; font-size: 1.35rem; padding-top: 12px; }
+.total em { font-size: 0.8rem; margin-left: 6px; }
+.bigNumber { font-size: 4rem; font-weight: 900; letter-spacing: -0.05em; line-height: 1; margin: 4px 0; }
+.wideNote { max-width: 420px; }
+
+/* ---------- chain ---------- */
+.chain { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.chain li { position: relative; padding: 28px 22px 30px; border-bottom: 1px solid var(--line); }
+.chain li:last-child { border-bottom: 0; }
+.chainValue { font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 900; letter-spacing: -0.05em; margin: 14px 0 6px; line-height: 1; }
+.chainNote { margin: 0; color: var(--grey); font-size: 0.95rem; line-height: 1.5; }
+.tile { position: absolute; right: 24px; top: 24px; width: 24px; height: 68px; border-radius: 7px; transform-origin: 100% 100%; }
+.tileCoral { background: var(--coral); transform: rotate(24deg); }
+.tileOrange { background: var(--orange); transform: rotate(12deg); }
+.tileGold { background: var(--tape); }
+.tileInk { background: var(--teal); }
+
+/* ---------- pin board ---------- */
+.pinBoard { align-items: start; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
+.pinValue { font-size: clamp(2.2rem, 6vw, 2.9rem); font-weight: 900; letter-spacing: -0.045em; margin: 6px 0 2px; line-height: 1; }
+.explain { max-width: 520px; margin: 42px auto 0; transform: rotate(-0.8deg); }
+
+/* ---------- rules ---------- */
+.rules { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); }
+.rules li { display: grid; gap: 10px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.rules h3 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
+.rules p { margin: 0; color: #2f3a3d; line-height: 1.6; max-width: 60ch; }
+
+/* ---------- FAQ ---------- */
+.faq { display: grid; gap: 34px 26px; }
+.q { margin: 6px 0 2px; font-size: 1.2rem; letter-spacing: -0.02em; }
+.a { margin: 0; font-size: 0.97rem; line-height: 1.55; color: #3a4447; }
+.docsLink { display: inline-block; margin-top: 40px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1.5px solid var(--ink); padding-bottom: 4px; }
+
+/* ---------- final ---------- */
+.final { position: relative; margin-top: 110px; background: var(--teal); color: #fff8ee; padding: 72px 20px 80px; overflow: hidden; }
+.finalInner { position: relative; max-width: 1180px; margin: 0 auto; }
+.finalMeta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 248, 238, 0.6); }
+.finalTitle { font-size: clamp(4.5rem, 18vw, 12rem); font-weight: 900; letter-spacing: -0.07em; line-height: 0.84; margin: 34px 0 40px; }
+.finalCtas { display: flex; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; }
+.btnGold, .btnLine { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.btnGold { background: var(--tape); color: var(--ink) !important; }
+.btnGold:hover { background: #f5b92f; }
+.btnLine { border: 1.5px solid rgba(255, 248, 238, 0.7); color: #fff8ee !important; }
+.btnLine:hover { background: rgba(255, 248, 238, 0.08); }
+.finalKnocky { position: absolute; right: 24px; bottom: -36px; opacity: 0.95; transform: rotate(-8deg); }
+
+.footer { max-width: 1180px; margin: 0 auto; padding: 28px 20px 40px; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); }
+.footerLinks { display: flex; gap: 18px; }
+.footerLinks a { color: var(--grey); text-decoration: none; }
+.footerLinks a:hover { color: var(--ink); }
+
+/* ---------- larger screens ---------- */
+@media (min-width: 760px) {
+  .section { padding: 120px 40px 24px; }
+  .secHead { grid-template-columns: 200px 1fr; gap: 40px; }
+  .labBoard { grid-template-columns: 1fr auto 1.05fr 0.75fr; gap: 26px; }
+  .labBoard > :nth-child(3) { margin-top: -20px; }
+  .labBoard > :nth-child(4) { margin-top: 110px; }
+  .labBoard > .handNote { align-self: center; }
+  .wideNote { grid-column: 1 / 3; margin-left: 12%; }
+  .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chain li { border-bottom: 0; border-right: 1px solid var(--line); }
+  .chain li:last-child { border-right: 0; }
+  .pinBoard { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .dropA { margin-top: 70px; }
+  .dropB { margin-top: 110px; }
+  .rules li { grid-template-columns: 80px 1fr 1.2fr; gap: 30px; align-items: baseline; }
+  .faq { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .final { padding: 90px 40px 100px; }
+  .finalInner { padding: 0 40px; }
+  .finalKnocky { right: 8%; bottom: -130px; }
+  .footer { padding: 28px 40px 44px; }
+}
+@media (max-width: 759px) {
+  .handNote { text-align: left; }
+  .finalKnocky { right: 0; top: -40px; bottom: auto; transform: rotate(8deg); }
+  .finalKnocky svg { width: 64px; height: auto; }
+  .finalMeta { padding-right: 84px; }
+}
+@media (max-width: 380px) {
+  .pinBoard { grid-template-columns: minmax(0, 1fr); }
+}
